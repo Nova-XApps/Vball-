@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏐 Volleyball V3 · Elite Hub + RPG</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #0b1120;
+      color: #e8edf5;
+      padding: 1.5rem 1.2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2a3a55;
+      padding-bottom: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .header h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header h1 i {
+      -webkit-text-fill-color: initial;
+      color: #fbbf24;
+      margin-right: 8px;
+    }
+    .badge {
+      background: #1e2a44;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #3b4e72;
+      font-size: 0.9rem;
+    }
+    .badge i {
+      color: #fbbf24;
+      margin-right: 6px;
+    }
+
+    /* dashboard grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .dash-card {
+      background: #131e33;
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid #253a57;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .dash-card h3 {
+      font-weight: 500;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8899bb;
+      margin-bottom: 0.5rem;
+    }
+    .dash-card .value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+    .dash-card .sub {
+      font-size: 0.8rem;
+      color: #9aafcf;
+    }
+    .progress-bar {
+      background: #1f2d47;
+      border-radius: 40px;
+      height: 10px;
+      margin: 0.5rem 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      width: 0%;
+      border-radius: 40px;
+    }
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 700px) {
+      .row-2col { grid-template-columns: 1fr; }
+    }
+
+    /* stats table */
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .stat-item {
+      background: #1f2d47;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      border: 1px solid #31486b;
+    }
+    .stat-item strong { color: #fbbf24; }
+
+    /* rating stars */
+    .rating-stars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      background: #0e1729;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      border: 1px solid #253a57;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+    .rating-stars span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+    .rating-stars i { color: #fbbf24; letter-spacing: 1px; }
+    .star-empty { color: #3a4b66; }
+
+    /* schedule */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .day-card {
+      background: #142036;
+      border-radius: 18px;
+      padding: 1rem 1.2rem 1.3rem;
+      border-left: 6px solid #3b5a7a;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .day-card:hover { border-left-color: #fbbf24; }
+    .day-card .day-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .day-card .focus { color: #a0b9d9; font-size: 0.85rem; }
+    .intensity { font-size: 0.7rem; background: #1f3250; padding: 0.2rem 0.8rem; border-radius: 30px; display: inline-block; margin-top: 0.2rem; }
+
+    /* collapsible training detail */
+    .training-detail {
+      background: #0f1a2b;
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+      border: 1px solid #263b58;
+    }
+    .training-detail h2 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.8rem;
+      cursor: pointer;
+    }
+    .training-detail h2 i { color: #fbbf24; }
+    .detail-content { display: none; padding-top: 0.5rem; }
+    .detail-content.open { display: block; }
+    .detail-content ul { list-style: none; columns: 2 180px; column-gap: 2rem; }
+    .detail-content li { padding: 0.2rem 0; border-bottom: 1px solid #1f2d47; font-size: 0.9rem; }
+    .detail-content li i { color: #fbbf24; width: 20px; }
+
+    /* timer */
+    .timer-box {
+      background: #0e1729;
+      border-radius: 60px;
+      padding: 0.5rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid #31486b;
+      margin: 0.5rem 0 1rem;
+    }
+    .timer-box .time { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; color: #fbbf24; }
+    .timer-box button {
+      background: #1f2d47;
+      border: none;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .timer-box button:hover { background: #2f4060; }
+
+    /* rpg level */
+    .rpg-level {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      background: #131e33;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid #fbbf2433;
+    }
+    .rpg-level .tier {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .rpg-level .xp-bar { flex: 1; min-width: 120px; }
+
+    /* buttons */
+    .btn {
+      background: #1f2d47;
+      border: none;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #3b4e72;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #2f4060; border-color: #fbbf24; }
+    .btn-gold { background: #fbbf24; color: #0b1120; border-color: #fbbf24; }
+    .btn-gold:hover { background: #f59e0b; }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1f2d47;
+    }
+
+    @media (max-width: 500px) {
+      .header h1 { font-size: 1.5rem; }
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1><i class="fas fa-volleyball-ball"></i> V3 · Elite RPG</h1>
+    <div class="badge"><i class="fas fa-save"></i> auto-save · offline</div>
+  </div>
+
+  <!-- RPG LEVEL + XP -->
+  <div class="rpg-level">
+    <div><i class="fas fa-crown" style="color:#fbbf24;"></i> <span class="tier" id="tierDisplay">Bronze</span></div>
+    <div class="xp-bar">
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+        <span>XP</span>
+        <span id="xpText">0 / 100</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="xpFill" style="width:0%;"></div></div>
+    </div>
+    <button class="btn btn-gold" onclick="addXP(25)"><i class="fas fa-plus"></i> +25 XP</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dash-grid">
+    <div class="dash-card"><h3><i class="fas fa-arrow-up"></i> Vertical</h3><div class="value" id="verticalDisplay">35"</div><div class="sub">+0.2" trend</div></div>
+    <div class="dash-card"><h3><i class="fas fa-fire"></i> Spike Power</h3><div class="value" id="spikeDisplay">88</div><div class="sub">power score</div></div>
+    <div class="dash-card"><h3><i class="fas fa-rocket"></i> Serve Velocity</h3><div class="value" id="serveDisplay">82</div><div class="sub">mph equivalent</div></div>
+    <div class="dash-card"><h3><i class="fas fa-trophy"></i> Overall</h3><div class="value" id="overallDisplay">B+</div><div class="sub">+1 level this week</div></div>
+  </div>
+
+  <!-- CURRENT STATS -->
+  <div class="stats-tchart" style="background:#131e33;border-radius:24px;padding:1rem 1.8rem;margin-bottom:1.5rem;border:1px solid #2a3f5e;">
+    <h3 style="display:flex;align-items:center;gap:12px;"><i class="fas fa-dumbbell" style="color:#fbbf24;"></i> Your Stats</h3>
+    <div class="stats-grid" id="statsGrid">
+      <span class="stat-item"><strong>Bench</strong> 75 lb</span>
+      <span class="stat-item"><strong>Shoulder Press</strong> 70 lb</span>
+      <span class="stat-item"><strong>Overhead Press</strong> 50 lb</span>
+      <span class="stat-item"><strong>Lateral Raises</strong> 50 lb</span>
+      <span class="stat-item"><strong>Tricep Pushdown</strong> 60 lb</span>
+      <span class="stat-item"><strong>Bicep Curl</strong> 35 lb</span>
+      <span class="stat-item"><strong>Pull-ups</strong> 8</span>
+    </div>
+  </div>
+
+  <!-- RATING STARS -->
+  <div class="rating-stars" id="ratingStars">
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Vertical</span>
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Spike</span>
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Serve</span>
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Block</span>
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="star-empty fas fa-star"></i> Setting</span>
+    <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Speed</span>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <h2 style="margin:1.5rem 0 0.5rem;"><i class="fas fa-calendar-alt" style="color:#fbbf24;"></i> Weekly Schedule</h2>
+  <div class="schedule-grid" id="scheduleGrid"></div>
+
+  <!-- TRAINING DETAIL (collapsible) -->
+  <div class="training-detail" id="trainingDetail">
+    <h2 onclick="toggleDetail()"><i class="fas fa-bolt"></i> Today's Training <i class="fas fa-chevron-down" style="margin-left:auto;font-size:1rem;"></i></h2>
+    <div class="detail-content open" id="detailContent">
+      <p><i class="fas fa-clock"></i> <strong>Sunday</strong> · Max Strength + Vertical</p>
+      <ul>
+        <li><i class="fas fa-dumbbell"></i> Back Squat 5×5</li>
+        <li><i class="fas fa-dumbbell"></i> RDL 4×6</li>
+        <li><i class="fas fa-dumbbell"></i> Bulgarian Split Squat 3×8</li>
+        <li><i class="fas fa-dumbbell"></i> Hip Thrust 4×8</li>
+        <li><i class="fas fa-dumbbell"></i> Calf Raise 4×15</li>
+        <li><i class="fas fa-arrow-up"></i> Approach Jumps 5×3</li>
+        <li><i class="fas fa-arrow-up"></i> Box Jumps 4×5</li>
+        <li><i class="fas fa-arrow-up"></i> Depth Jumps 3×5</li>
+        <li><i class="fas fa-arrow-up"></i> Broad Jumps 3×5</li>
+        <li><i class="fas fa-arrow-up"></i> Pogo Jumps 3×15</li>
+        <li><i class="fas fa-clock"></i> Core: Hanging Leg Raises 3×12</li>
+        <li><i class="fas fa-clock"></i> Ab Wheel 3×10</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-box">
+    <i class="fas fa-stopwatch" style="color:#fbbf24;font-size:1.5rem;"></i>
+    <span class="time" id="timerDisplay">00:00</span>
+    <button onclick="startTimer()"><i class="fas fa-play"></i> Start</button>
+    <button onclick="stopTimer()"><i class="fas fa-stop"></i> Stop</button>
+    <button onclick="resetTimer()"><i class="fas fa-undo"></i> Reset</button>
+  </div>
+
+  <!-- AUTO PROGRESSION SUGGESTION -->
+  <div style="background:#0e1729;border-radius:20px;padding:0.8rem 1.5rem;border:1px solid #2a3f5e;margin:1rem 0;">
+    <i class="fas fa-lightbulb" style="color:#fbbf24;"></i> <strong>Progression tip:</strong> <span id="progressionTip">Add 5 lb to back squat this week — form looks solid.</span>
+  </div>
+
+  <!-- FOOTER ACTIONS -->
+  <div class="footer-actions">
+    <button class="btn" onclick="saveGame()"><i class="fas fa-save"></i> Save Progress</button>
+    <button class="btn" onclick="resetProgress()"><i class="fas fa-undo-alt"></i> Reset</button>
+    <button class="btn" onclick="addXP(10)"><i class="fas fa-plus-circle"></i> +10 XP (training)</button>
+  </div>
+  <p style="text-align:center;font-size:0.75rem;color:#4a5f7a;margin-top:1.5rem;">🏆 all data saved locally · RPG leveling · auto suggestions</p>
+</div>
+
+<script>
+  // ---------- DATA ----------
+  const days = [
+    { name: 'Sunday', focus: 'Max Strength + Vertical', intensity: '🔥🔥🔥🔥🔥', icon: 'fa-dumbbell' },
+    { name: 'Monday', focus: 'Upper Power + Skills', intensity: '🔥🔥🔥🔥', icon: 'fa-bolt' },
+    { name: 'Tuesday', focus: 'Single-Leg + Sprint', intensity: '🔥🔥🔥🔥🔥', icon: 'fa-running' },
+    { name: 'Wednesday', focus: 'Recovery + Mobility', intensity: '🔥', icon: 'fa-spa' },
+    { name: 'Thursday', focus: 'GAME DAY (no lift)', intensity: '🔥🔥🔥', icon: 'fa-volleyball-ball' },
+    { name: 'Friday', focus: 'Olympic + Full Body', intensity: '🔥🔥🔥🔥', icon: 'fa-weight-hanging' },
+    { name: 'Saturday', focus: 'Recovery + Flexibility', intensity: '🔥', icon: 'fa-yoga' }
+  ];
+
+  const trainingDetails = {
+    'Sunday': 'Back Squat 5×5 · RDL 4×6 · Bulgarian Split 3×8 · Hip Thrust 4×8 · Calf Raise 4×15 · Approach Jumps 5×3 · Box Jumps 4×5 · Depth Jumps 3×5 · Broad Jumps 3×5 · Pogo 3×15 · Core: Leg Raises 3×12, Ab Wheel 3×10',
+    'Monday': 'Bench 5×5 · Pull-ups 4×Max · Push Press 4×6 · Overhead Press 3×8 · Row 4×8 · Dips 3×10 · Plyo Push-ups 3×10 · Med Ball Spike Throws 4×8 · Slams 4×8 · Rotational 4×8 · Face Pulls 3×15 · Band Ext Rot 3×20 · Skills: Serves 75, Approaches 30, Block 30, Setting 150, Passing 150',
+    'Tuesday': 'Pistol Squat 3×5 · SL RDL 3×8 · Walking Lunges 3×10 · Nordic Curl 3×6 · SL Calf 4×15 · Bounds 3×6 · Hops 3×6 · Lateral Hops 3×6 · Split Jumps 3×6 · Broad 3×5 · Sprints: 10m×6, 20m×6, 40m×4 · Core: Copenhagen 3×30s, Pallof 3×12',
+    'Wednesday': 'Foam Roll 15min · Hip Mobility 10min · Ankle Mobility 10min · T-spine 10min · Light Bike/Walk 20-30min · Optional ball control 15min',
+    'Thursday': 'GAME DAY · Warm-up: light jog, dynamic stretch, band shoulders, 3-5 approach jumps, 3-5 spike swings · Focus: max effort in game only, timing > power · If no game: Drop Jumps 3×5, Lateral Skater 3×8, Split Stance 3×6, Tuck 3×5, Quick Feet 3×20s, Lateral Shuffle 5×15m',
+    'Friday': 'Hang Clean 4×3 · Push Jerk 4×3 · Deadlift 4×4 · Farmer Carries 3×40m · Chin-ups 4×Max · Incline Bench 4×8 · Skills: Spikes 50, Serves 75, Block 30, Passing 100, Setting 100 · Core: Dragon Flag 3×5, Hollow Hold 3×45s, Cable Chop 3×12',
+    'Saturday': 'Stretching 20min · Foam Roll 15min · Swimming/Walking 30min · Massage gun optional · Sleep 9-10h'
+  };
+
+  // ---------- STATE ----------
+  let state = {
+    xp: 0,
+    tier: 'Bronze',
+    vertical: 35,
+    spikePower: 88,
+    serveVelocity: 82,
+    overall: 'B+',
+    bench: 75,
+    shoulderPress: 70,
+    overheadPress: 50,
+    lateralRaises: 50,
+    tricepPushdown: 60,
+    bicepCurl: 35,
+    pullups: 8,
+    timer: 0,
+    timerInterval: null
+  };
+
+  // ---------- LOAD / SAVE ----------
+  function loadState() {
+    try {
+      const saved = localStorage.getItem('vbv3_state');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        Object.assign(state, parsed);
+      }
+    } catch (e) {}
+  }
+
+  function saveGame() {
+    localStorage.setItem('vbv3_state', JSON.stringify(state));
+    updateUI();
+    alert('✅ Progress saved!');
+  }
+
+  function resetProgress() {
+    if (confirm('Reset all progress?')) {
+      localStorage.removeItem('vbv3_state');
+      location.reload();
+    }
+  }
+
+  // ---------- XP & TIER ----------
+  function getTier(xp) {
+    if (xp >= 500) return 'God Tier';
+    if (xp >= 300) return 'Pro';
+    if (xp >= 150) return 'Elite';
+    return 'Bronze';
+  }
+
+  function getXpProgress(xp) {
+    const tiers = [0, 150, 300, 500];
+    const current = getTier(xp);
+    let floor = 0, ceiling = 150;
+    if (current === 'Bronze') { floor = 0; ceiling = 150; }
+    else if (current === 'Elite') { floor = 150; ceiling = 300; }
+    else if (current === 'Pro') { floor = 300; ceiling = 500; }
+    else { floor = 500; ceiling = 600; }
+    return { floor, ceiling, progress: ((xp - floor) / (ceiling - floor)) * 100 };
+  }
+
+  function addXP(amount) {
+    state.xp += amount;
+    state.tier = getTier(state.xp);
+    updateUI();
+    saveGame();
+    // progression suggestion update
+    updateProgressionTip();
+  }
+
+  // ---------- UI UPDATE ----------
+  function updateUI() {
+    document.getElementById('tierDisplay').textContent = state.tier;
+    document.getElementById('xpText').textContent = `${state.xp} / ${state.xp >= 500 ? '600' : state.xp >= 300 ? '500' : state.xp >= 150 ? '300' : '150'}`;
+    const { progress } = getXpProgress(state.xp);
+    document.getElementById('xpFill').style.width = Math.min(progress, 100) + '%';
+
+    document.getElementById('verticalDisplay').textContent = state.vertical + '"';
+    document.getElementById('spikeDisplay').textContent = state.spikePower;
+    document.getElementById('serveDisplay').textContent = state.serveVelocity;
+    document.getElementById('overallDisplay').textContent = state.overall;
+
+    // stats grid
+    const grid = document.getElementById('statsGrid');
+    grid.innerHTML = `
+      <span class="stat-item"><strong>Bench</strong> ${state.bench} lb</span>
+      <span class="stat-item"><strong>Shoulder Press</strong> ${state.shoulderPress} lb</span>
+      <span class="stat-item"><strong>Overhead Press</strong> ${state.overheadPress} lb</span>
+      <span class="stat-item"><strong>Lateral Raises</strong> ${state.lateralRaises} lb</span>
+      <span class="stat-item"><strong>Tricep Pushdown</strong> ${state.tricepPushdown} lb</span>
+      <span class="stat-item"><strong>Bicep Curl</strong> ${state.bicepCurl} lb</span>
+      <span class="stat-item"><strong>Pull-ups</strong> ${state.pullups}</span>
+    `;
+  }
+
+  // ---------- SCHEDULE ----------
+  function renderSchedule() {
+    const grid = document.getElementById('scheduleGrid');
+    grid.innerHTML = '';
+    days.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      card.innerHTML = `
+        <div class="day-name"><span><i class="fas ${d.icon}"></i> ${d.name}</span> <i class="fas fa-chevron-right" style="color:#4a6a8a;"></i></div>
+        <div class="focus">${d.focus}</div>
+        <span class="intensity">${d.intensity}</span>
+      `;
+      card.onclick = () => showTrainingDetail(d.name);
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- TRAINING DETAIL ----------
+  function showTrainingDetail(dayName) {
+    const content = document.getElementById('detailContent');
+    const detail = trainingDetails[dayName] || 'Full workout details...';
+    const day = days.find(d => d.name === dayName);
+    content.innerHTML = `
+      <p><i class="fas fa-clock"></i> <strong>${dayName}</strong> · ${day ? day.focus : ''}</p>
+      <ul>${detail.split(' · ').map(item => `<li><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;color:#fbbf24;"></i> ${item}</li>`).join('')}</ul>
+    `;
+    content.classList.add('open');
+    document.getElementById('trainingDetail').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function toggleDetail() {
+    const c = document.getElementById('detailContent');
+    c.classList.toggle('open');
+  }
+
+  // ---------- TIMER ----------
+  function startTimer() {
+    if (state.timerInterval) return;
+    state.timerInterval = setInterval(() => {
+      state.timer++;
+      document.getElementById('timerDisplay').textContent = formatTime(state.timer);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    state.timer = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  // ---------- PROGRESSION TIP ----------
+  function updateProgressionTip() {
+    const tips = [
+      'Add 5 lb to back squat this week — form looks solid.',
+      'Increase vertical jump volume: add 1 set to approach jumps.',
+      'Focus on single-leg strength: add 1 set to pistol squats.',
+      'Your serve velocity is climbing — keep up the overhead work.',
+      'Great consistency! Try adding 10 lb to bench press.',
+      'Recovery is key — prioritize sleep and mobility.'
+    ];
+    const idx = Math.floor(Math.random() * tips.length);
+    document.getElementById('progressionTip').textContent = tips[idx];
+  }
+
+  // ---------- INIT ----------
+  loadState();
+  renderSchedule();
+  updateUI();
+  updateProgressionTip();
+
+  // auto-save every 30s
+  setInterval(() => {
+    localStorage.setItem('vbv3_state', JSON.stringify(state));
+  }, 30000);
+
+  // click on today's detail default
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+  const defaultDay = days.find(d => d.name === today) ? today : 'Sunday';
+  showTrainingDetail(defaultDay);
+</script>
+</body>
+</html>
+```
